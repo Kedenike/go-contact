@@ -1,0 +1,14 @@
+filename: "{{ .InterfaceName | snakecase }}_mock.go"
+dir: "{{.InterfaceDir}}"
+mockname: "{{.InterfaceName}}Mock"
+outpkg: "{{.PackageName}}"
+inpackage: true
+with-expecter: true
+recursive: true
+packages:
+  go-contact/internal/interface/presenter:
+    config:
+      all: true
+  go-contact/internal/usecase:
+    config:
+      all: true

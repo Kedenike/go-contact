@@ -1,0 +1,68 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Location Cluster Map Backend
+
+Globals:
+  Function:
+    Timeout: 30
+    MemorySize: 256
+    Runtime: provided.al2023
+    Architectures:
+      - x86_64
+    Environment:
+      Variables:
+        AWS_REGION: ap-northeast-1
+        AWS_DEFAULT_REGION: ap-northeast-1
+  Api:
+    MinimumCompressionSize: 1024  # 1KB以上を自動gzip圧縮
+    Cors:
+      AllowOrigin: "'*'"
+      AllowHeaders: "'Content-Type,Accept-Encoding,X-Requested-With'"
+      AllowMethods: "'GET,POST,OPTIONS'"
+      MaxAge: "'600'"
+
+Resources:
+  ContactsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: cmd/lambda/contacts/
+      Handler: bootstrap
+      Events:
+        ListContacts:
+          Type: Api
+          Properties:
+            Path: /contacts
+            Method: GET
+        GetContact:
+          Type: Api
+          Properties:
+            Path: /contacts/{id}
+            Method: GET
+        CreateContact:
+          Type: Api
+          Properties:
+            Path: /contacts
+            Method: POST
+      Environment:
+        Variables:
+          # データベース設定
+          # USE_DYNAMODB=true でDynamoDB、falseまたは未設定でSQLite
+          USE_DYNAMODB: "true"
+          CONTACTS_TABLE: dev-contacts
+          AWS_ENDPOINT_URL: http://host.docker.internal:8000
+          AWS_ACCESS_KEY_ID: dummy
+          AWS_SECRET_ACCESS_KEY: dummy
+          AWS_REGION: ap-northeast-1
+          # SQLiteを使用する場合（USE_DYNAMODB=false）
+          # SQLITE_DB_PATH: /tmp/contacts.db
+          # SMTP設定（本番環境では環境変数で設定）
+          # SMTP_HOST: smtp.example.com
+          # SMTP_USERNAME: user@example.com
+          # SMTP_PASSWORD: password
+          # SMTP_FROM: noreply@example.com
+          # SMTP_TO: admin@example.com
+
+Outputs:
+  ContactsApi:
+    Description: "API Gateway endpoint URL for Contacts"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/contacts/"

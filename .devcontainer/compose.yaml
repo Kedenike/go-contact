@@ -1,0 +1,24 @@
+name: "go-contact-devcontainer"
+
+services:
+  backend:
+    build:
+      context: .
+    volumes:
+      - ./.bashrc:/root/.bashrc:cached
+    environment:
+      TZ: Asia/Tokyo
+    command: sleep infinity
+    # Uncomment the next line to use a non-root user for all processes.
+    # user: vscode
+    # ports: ["8000:8000"] # 自動でポートフォワーディングを行ってくれるのでコメントアウト状態
+    depends_on:
+      - database-postgres
+  database-postgres:
+    image: postgres:17.6
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: go-contact_db
+    ports:
+      - "127.0.0.1:5433:5432"

@@ -1,0 +1,21 @@
+# 参考: https://zenn.dev/mitsu5/articles/b1acc3a8e47bd6#%E3%83%9E%E3%83%AB%E3%83%81%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B8%E3%83%93%E3%83%AB%E3%83%89%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B
+# ステージ1(処理系)
+FROM golang:1.24.5-bookworm AS builder
+WORKDIR /app
+COPY . /app
+RUN apt-get update -qy && apt-get upgrade -qy && \
+  apt-get install -qy make
+RUN go mod download -x && go install tool
+RUN make build-server-linux-amd64
+
+# ステージ2(実行系)
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=builder /app/bin/backend-server-app ./bin/backend-server-app
+RUN mkdir /app/temp
+RUN apt-get update -qy && apt-get upgrade -qy && \
+  apt-get install -qy ca-certificates curl tzdata
+RUN apt clean && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN chown -R 1001:1001 /app
+USER 1001
+ENTRYPOINT [ "/app/bin/backend-server-app" ]

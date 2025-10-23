@@ -1,0 +1,61 @@
+{
+  "name": "go-contact-devcontainer",
+  "dockerComposeFile": "compose.yaml",
+  "service": "backend",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached"
+  ],
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker": {},
+    "ghcr.io/georgofenbeck/features/lazygit-linuxbinary:1": {}
+  },
+  // "forwardPorts": [8000], // 自動でポートフォワーディングを行ってくれるのでコメントアウト状態
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "42crunch.vscode-openapi",
+        "aaron-bond.better-comments",
+        "adpyke.codesnap",
+        "arjun.swagger-viewer",
+        "asciidoctor.asciidoctor-vscode",
+        "bierner.markdown-mermaid",
+        "bpruitt-goddard.mermaid-markdown-syntax-highlighting",
+        "bradzacher.vscode-copy-filename",
+        "corschenzi.mermaid-graphical-editor",
+        "cweijan.dbclient-jdbc",
+        "cweijan.vscode-database-client2",
+        "dbaeumer.vscode-eslint",
+        "dbcode.dbcode",
+        "donjayamanne.githistory",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "golang.go",
+        "grapecity.gc-excelviewer",
+        "gruntfuggly.todo-tree",
+        "hashicorp.hcl",
+        "janisdd.vscode-edit-csv",
+        "jebbs.plantuml",
+        "malo.copy-json-path",
+        "mechatroner.rainbow-csv",
+        "mhutchie.git-graph",
+        "ms-vscode.live-server",
+        "oderwat.indent-rainbow",
+        "redhat.vscode-yaml",
+        "redis.redis-for-vscode",
+        "shardulm94.trailing-spaces",
+        "shd101wyy.markdown-preview-enhanced",
+        "tamasfe.even-better-toml",
+        "tomoki1207.pdf",
+        "usernamehw.errorlens",
+        "yzane.markdown-pdf"
+      ]
+    }
+  },
+  // Uncomment to connect as root instead. More info: https://aka.ms/dev-containers-non-root.
+  // "remoteUser": "root",
+  // Use 'postCreateCommand' to run commands after the container is created.
+  "postCreateCommand": "sh .devcontainer/postCreateCommand.sh",
+  "postStartCommand": "sh .devcontainer/postStartCommand.sh"
+}
